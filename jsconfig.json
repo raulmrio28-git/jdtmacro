@@ -1,0 +1,21 @@
+/*
+        (C) Copyright 2026 JDT
+        ===============================================================================
+        when      who           why
+        ===============================================================================
+        20260610  kuboyasu      initial
+*/
+{
+	"compilerOptions": {
+		"module": "Node16",
+		"target": "ES2022",
+		"checkJs": true,  /* Typecheck .js files. */
+		"noImplicitAny": false, //kuboyasu 20261008
+		"lib": [
+			"ES2022"
+		]
+	},
+	"exclude": [
+		"node_modules"
+	],
+}

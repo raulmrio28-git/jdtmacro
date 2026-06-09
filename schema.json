@@ -1,0 +1,294 @@
+{
+  "$schema": "https://json-schema.org/draft-06/schema",
+  "$id": "http://192.168.10.129/schemas/jdtmacro-vscode-config.schema-perproject.json",
+  "title": "jdtmacro",
+  "description": "vscode扩展的架构",
+  "type": "object",
+
+  "required": [
+    "platform",
+    "project",
+    "repository",
+    "workspace",
+    "paths",
+    "macros"
+  ],
+
+  "properties": {
+
+    "platform": {
+      "type": "string",
+      "enum": [
+        "MAUI",
+        "MOCOR",
+        "ALPS"
+      ]
+    },
+
+    "project": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+
+      "properties": {
+
+        "name": {
+          "type": "string"
+        },
+
+        "version": {
+          "type": "string"
+        },
+
+        "customer": {
+          "type": "string"
+        },
+
+        "defaultMakefile": {
+          "type": "string"
+        }
+      }
+    },
+
+    "repository": {
+
+      "type": "object",
+
+      "required": [
+        "mode",
+        "sourceRoot"
+      ],
+
+      "properties": {
+
+        "mode": {
+          "type": "string",
+          "enum": [
+            "local",
+            "ssh"
+          ]
+        },
+
+        "sourceRoot": {
+          "type": "string"
+        },
+
+        "ssh": {
+
+          "type": "object",
+
+          "properties": {
+
+            "host": {
+              "type": "string"
+            },
+
+            "port": {
+              "type": "integer",
+              "default": 22
+            },
+
+            "username": {
+              "type": "string"
+            },
+
+            "workspaceRoot": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+
+    "workspace": {
+
+      "type": "object",
+
+      "required": [
+        "windowsWorkRoot",
+        "linuxWorkRoot"
+      ],
+
+      "properties": {
+
+        "windowsWorkRoot": {
+          "type": "string"
+        },
+
+        "linuxWorkRoot": {
+          "type": "string"
+        },
+
+        "autoCreateProjectFolder": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+
+    "paths": {
+
+      "type": "object",
+
+      "required": [
+        "makefile",
+        "versionFile"
+      ],
+
+      "properties": {
+
+        "makefile": {
+          "type": "string"
+        },
+
+        "versionFile": {
+          "type": "string"
+        },
+
+        "mmiDefines": {
+          "type": "string"
+        },
+
+        "stringResource": {
+          "type": "string"
+        },
+
+        "audioFolder": {
+          "type": "string"
+        },
+
+        "imageFolder": {
+          "type": "string"
+        },
+
+        "driverFolder": {
+          "type": "string"
+        },
+
+        "customFolder": {
+          "type": "string"
+        },
+
+        "partitionTable": {
+          "type": "string"
+        },
+
+        "dtsFolder": {
+          "type": "string"
+        },
+
+        "wallpaperFolder": {
+          "type": "string"
+        },
+
+        "animationFolder": {
+          "type": "string"
+        }
+      }
+    },
+
+    "macros": {
+
+      "type": "object",
+
+      "patternProperties": {
+
+        "^F([1-9]|1[0-2])(-[0-9]+)?$": {
+
+          "type": "object",
+
+          "required": [
+            "command"
+          ],
+
+          "properties": {
+
+            "label": {
+              "type": "string"
+            },
+
+            "command": {
+              "type": "string"
+            },
+
+            "args": {
+              "type": "array",
+              "items": {}
+            },
+
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        }
+      }
+    },
+
+    "sync": {
+
+      "type": "object",
+
+      "properties": {
+
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+
+        "destinationFolder": {
+          "type": "string"
+        },
+
+        "include": {
+
+          "type": "array",
+
+          "items": {
+            "type": "string"
+          }
+        },
+
+        "exclude": {
+
+          "type": "array",
+
+          "items": {
+            "type": "string"
+          }
+        },
+
+        "method": {
+          "type": "string",
+          "enum": [
+            "copy",
+            "robocopy",
+            "rsync",
+            "scp"
+          ]
+        }
+      }
+    },
+
+    "tools": {
+
+      "type": "object",
+
+      "properties": {
+
+        "gitPath": {
+          "type": "string"
+        },
+
+        "pythonPath": {
+          "type": "string"
+        },
+
+        "jenkinsUrl": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
